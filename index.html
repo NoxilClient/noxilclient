@@ -3,18 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOXIL CLIENT — Minecraft Launcher &amp; Benchmark</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b0e13'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23ffffff'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='2.6' transform='rotate(-20 12 12)' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <title>Noxil Client — Next-Gen Minecraft Client &amp; Original Launcher</title>
+  <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
+  <meta name="description" content="Noxil Client — High-FPS Minecraft client, brand-new original launcher, built-in mod antivirus, crash fixes, and upcoming free server hosting." />
+  <meta property="og:site_name" content="noxilclient.github.io" />
+  <link rel="canonical" href="https://noxilclient.github.io/" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23050507'/%3E%3Ccircle cx='18' cy='18' r='7.4' fill='%23ffffff'/%3E%3Cellipse cx='18' cy='18' rx='14' ry='3.6' transform='rotate(-22 18 18)' fill='none' stroke='%23d4d4d8' stroke-width='1.8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #050507;
+      --bg-elevated: #0b0b10;
+      --surface: rgba(14, 14, 20, 0.72);
+      --surface-strong: rgba(20, 20, 28, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.26);
+      --text: #ffffff;
+      --text-dim: #a1a1aa;
+      --text-mute: #646470;
+      --accent: #ffffff;
+      --accent-glow: rgba(255, 255, 255, 0.16);
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --sky: #38bdf8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      border-radius: 0 !important;
     }
 
     html {
@@ -22,15 +43,17 @@
     }
 
     body {
-      font-family: 'JetBrains Mono', monospace;
-      background-color: #080a0e;
-      color: #ffffff;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       overflow-x: hidden;
-      -webkit-font-smoothing: none;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #world-canvas {
+    /* Orbital Space Canvas */
+    #cosmos-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -39,554 +62,1118 @@
       pointer-events: none;
     }
 
-    .vignette-layer {
+    /* Ambient Radial Glows */
+    .ambient-light {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(6, 8, 12, 0.56) 0%, rgba(8, 10, 14, 0.22) 48%, rgba(6, 8, 12, 0.72) 100%),
-        radial-gradient(circle at 50% 76%, rgba(255, 138, 38, 0.14), transparent 46%);
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(255, 255, 255, 0.09), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.05), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(255, 255, 255, 0.04), transparent 50%);
     }
 
+    /* Floating Pill Navbar */
     header {
       position: sticky;
-      top: 0;
-      z-index: 25;
-      height: 68px;
-      background: rgba(9, 11, 15, 0.72);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      top: 16px;
+      z-index: 50;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .nav-wrap {
-      max-width: 1240px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 32px;
+    .nav-bar {
+      height: 66px;
+      padding: 0 22px;
+      border-radius: 18px;
+      background: rgba(10, 10, 15, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--text);
     }
 
-    .brand-name {
-      font-family: 'Silkscreen', monospace;
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-
-    .brand-tag {
-      font-size: 0.64rem;
-      letter-spacing: 0.28em;
-      color: rgba(255, 255, 255, 0.68);
-      margin-left: -3px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-link {
-      color: rgba(255, 255, 255, 0.8);
-      text-decoration: none;
-      font-size: 0.86rem;
-      transition: color 0.14s ease;
-    }
-
-    .nav-link:hover {
-      color: #ffffff;
-    }
-
-    .nav-dl-btn {
-      padding: 8px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      background: rgba(11, 13, 17, 0.85);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .nav-dl-btn:hover {
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: #ffffff;
-      color: #080a0e;
+      color: #050507;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    .hero {
-      min-height: calc(100vh - 68px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 58px 0 34px;
-    }
-
-    .hero-block {
-      max-width: 780px;
-    }
-
-    .kicker {
-      font-size: 0.72rem;
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      font-size: 1.08rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.76);
-      margin-bottom: 18px;
     }
 
-    .hero h1 {
-      font-family: 'Silkscreen', monospace;
-      font-size: clamp(2.2rem, 4.9vw, 4.05rem);
-      line-height: 1.12;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
-      margin-bottom: 20px;
-    }
-
-    .hero-desc {
-      max-width: 540px;
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.84);
-      margin-bottom: 28px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-    }
-
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary-sq {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 22px;
-      background: #ffffff;
-      color: #080a0e;
-      border: 2px solid #ffffff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn-primary-sq:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-    }
-
-    .btn-primary-sq .ver {
-      font-size: 0.72rem;
-      opacity: 0.65;
+    .brand-title span {
+      color: var(--text-dim);
       font-weight: 500;
     }
 
-    .btn-secondary-sq {
-      display: inline-flex;
+    .nav-links {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 14px 24px;
-      background: rgba(10, 12, 16, 0.86);
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.56);
-      text-decoration: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
       font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      padding: 8px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-white {
+      padding: 8px 17px;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #050507;
+      font-size: 0.84rem;
       font-weight: 700;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn-secondary-sq:hover {
-      transform: translateY(-2px);
-      border-color: #ffffff;
-      background: rgba(20, 24, 32, 0.94);
+    .btn-white:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
     }
 
-    .status-strip {
-      align-self: flex-start;
-      margin-top: 72px;
-      padding: 12px 18px;
-      background: rgba(9, 11, 15, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+    /* Layout Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 76px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.82rem;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      margin-bottom: 24px;
     }
 
-    .status-led {
-      width: 8px;
-      height: 8px;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      display: inline-block;
+    .status-pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
     }
 
-    .status-strip strong {
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.85rem, 5.2vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .muted-grad {
+      background: linear-gradient(180deg, #ffffff 10%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--text-dim);
+      max-width: 520px;
+      margin-bottom: 34px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .cta-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 26px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #050507;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      box-shadow: 0 14px 36px rgba(255, 255, 255, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(255, 255, 255, 0.24);
+    }
+
+    .cta-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
       color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .cta-hero-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-strong);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-box span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-mute);
+    }
+
+    /* Interactive Original Launcher Preview Card */
+    .launcher-preview {
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(22, 22, 30, 0.85), rgba(10, 10, 14, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px);
+      padding: 24px;
+      box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .lp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lp-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .lp-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+
+    .version-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ver-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ver-option:hover,
+    .ver-option.selected {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .ver-info strong {
+      display: block;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
-    .status-strip span.muted {
-      color: rgba(255, 255, 255, 0.68);
+    .ver-info small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
     }
 
-    .sec-sq {
-      padding: 72px 0;
+    .ver-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .panel-sq {
-      background: rgba(9, 11, 15, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    .ver-status.done {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
     }
 
-    .panel-head {
+    .ver-status.almost {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .ver-status.wip {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .lp-shields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .shield-chip {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .shield-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .lp-launch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #050507;
+    }
+
+    .lp-launch-bar span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .lp-launch-bar a {
+      padding: 8px 16px;
+      border-radius: 9px;
+      background: #050507;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 84px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 18px;
+      margin-bottom: 36px;
     }
 
-    .panel-sub {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 6px;
-    }
-
-    .panel-head h2 {
-      font-family: 'Silkscreen', monospace;
-      font-size: clamp(1.35rem, 2.8vw, 2rem);
-      color: #ffffff;
-    }
-
-    .panel-caption {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .how-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .how-cell {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(16, 20, 27, 0.82);
-      padding: 20px;
-    }
-
-    .how-cell h3 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.92rem;
+      color: var(--text-mute);
       margin-bottom: 8px;
     }
 
-    .how-cell p {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.75);
-      line-height: 1.55;
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
     }
 
-    .bench-list {
+    .section-note {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      max-width: 440px;
+    }
+
+    /* Bento Grid Ecosystem */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: var(--surface-strong);
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .card-kicker.highlight {
+      background: rgba(255, 255, 255, 0.92);
+      color: #050507;
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bento-card p {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    /* News Section */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .news-card {
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 30px;
+      transition: border-color 0.2s ease;
+    }
+
+    .news-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .news-card.featured {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: linear-gradient(145deg, rgba(24, 24, 34, 0.85), rgba(12, 12, 18, 0.9));
+    }
+
+    .news-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .news-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #050507;
+      text-transform: uppercase;
+    }
+
+    .news-pill.alt {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    .news-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .news-card p {
+      font-size: 0.94rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .news-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .news-subbox {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .news-subbox strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .news-subbox span {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+      display: block;
+    }
+
+    /* Benchmark Section */
+    .bench-shell {
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      padding: 28px;
+    }
+
+    .bench-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    .bench-rows {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .bench-row {
+    .b-row {
       display: grid;
-      grid-template-columns: 280px 1fr 112px;
+      grid-template-columns: 280px 1fr 110px;
       align-items: center;
       gap: 18px;
       padding: 14px 18px;
-      background: rgba(15, 18, 24, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .bench-row:hover {
-      border-color: rgba(255, 255, 255, 0.36);
-      background: rgba(22, 26, 34, 0.94);
+    .b-row:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
     }
 
-    .bench-row.is-noxil {
-      border: 2px solid #ffffff;
-      background: rgba(255, 255, 255, 0.08);
+    .b-row.top-noxil {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .bench-row.is-rival {
-      border-left: 3px solid rgba(255, 255, 255, 0.68);
+    .b-row.rival {
+      border-left: 3px solid rgba(255, 255, 255, 0.55);
     }
 
-    .bench-left {
+    .b-client {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .bench-icon {
+    .b-logo {
       width: 44px;
       height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: #0d1016;
+      border-radius: 12px;
+      background: #101016;
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .bench-icon.millida-box {
-      border: none;
+    .b-logo.pixel-clean {
       background: transparent;
+      border: none;
+      border-radius: 0;
     }
 
-    .bench-icon img {
+    .b-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .bench-name-line {
+    .b-name {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.86rem;
-      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
     }
 
-    .bench-tag {
+    .b-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
       font-weight: 700;
-      padding: 2px 7px;
-      text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .bench-tag.top {
-      background: #ffffff;
-      color: #080a0e;
-      border-color: #ffffff;
-    }
-
-    .bench-tag.rival {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-
-    .bench-sub {
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.62);
-      margin-top: 3px;
-    }
-
-    .bench-track {
-      height: 14px;
+      padding: 2px 8px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .b-badge.gold {
+      background: #ffffff;
+      color: #050507;
+    }
+
+    .b-desc {
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .b-progress {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
       overflow: hidden;
     }
 
-    .bench-fill {
+    .b-fill {
       height: 100%;
       width: 0%;
-      background: rgba(255, 255, 255, 0.36);
-      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .bench-row.is-rival .bench-fill {
-      background: rgba(255, 255, 255, 0.66);
+    .b-row.rival .b-fill {
+      background: rgba(255, 255, 255, 0.65);
     }
 
-    .bench-row.is-noxil .bench-fill {
-      background: #ffffff;
+    .b-row.top-noxil .b-fill {
+      background: linear-gradient(90deg, #d4d4d8, #ffffff);
     }
 
-    .bench-fps {
+    .b-fps {
       text-align: right;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.92rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: #ffffff;
     }
 
+    /* Footer */
     footer {
       position: relative;
       z-index: 2;
-      padding: 28px 32px 44px;
+      border-top: 1px solid var(--border);
+      padding: 36px 20px 48px;
       text-align: center;
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.84rem;
+      color: var(--text-mute);
     }
 
     footer a {
-      color: #ffffff;
+      color: var(--text-dim);
       text-decoration: none;
+      margin: 0 6px;
     }
 
     footer a:hover {
-      text-decoration: underline;
+      color: #ffffff;
     }
 
-    @media (max-width: 820px) {
-      .how-grid { grid-template-columns: 1fr; }
-      .bench-row { grid-template-columns: 1fr; gap: 10px; }
-      .bench-fps { text-align: left; }
-      .nav-actions { gap: 12px; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .nav-links { display: none; }
+      .col-7, .col-5, .col-4 { grid-column: span 12; }
+      .news-subgrid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .b-row { grid-template-columns: 1fr; gap: 10px; }
+      .b-fps { text-align: left; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .lp-shields { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <canvas id="world-canvas"></canvas>
-  <div class="vignette-layer"></div>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="ambient-light"></div>
 
   <header>
-    <div class="nav-wrap">
-      <a href="#top" class="brand" aria-label="Noxil Client">
-        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M4 17C2.5 15.5 5 11.5 11.5 9.2" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="square"/>
-          <circle cx="14" cy="14" r="5.6" fill="#ffffff"/>
-          <path d="M19.6 10.6C23 10.3 24.8 11.8 23.2 14.8C21.5 17.8 16 20 9.8 20.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="square"/>
-        </svg>
-        <span class="brand-name">NOXIL</span>
-        <span class="brand-tag">CLIENT</span>
+    <div class="nav-bar">
+      <a href="#top" class="brand" aria-label="Noxil Client Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#71717a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="7.4" fill="#050507"/>
+            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#050507" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">Noxil <span>Client</span></span>
       </a>
 
-      <div class="nav-actions">
-        <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#benchmark" class="nav-link">Benchmark</a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
-        <a href="#download-action" class="nav-dl-btn">Download</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#ecosystem">Features</a>
+        <a href="#news">News</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-outline">Discord</a>
+        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-white">Download</a>
       </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="container">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-block">
-        <div class="kicker">MINECRAFT LAUNCHER &bull; JAVA 1.21.11 &bull; WINDOWS</div>
+      <div>
+        <div class="status-pill">
+          <span class="pulse"></span>
+          <span>ORIGINAL LAUNCHER IN DEVELOPMENT &bull; NO HORIZON BASE</span>
+        </div>
 
         <h1>
-          Pull up a log.<br />
-          Your friends are waiting.
+          Built From Scratch.<br />
+          <span class="muted-grad">Engineered for Speed.</span>
         </h1>
 
-        <p class="hero-desc">
-          Noxil puts your party around a campfire before you play. When the leader presses Play, every launcher in the party starts and joins the same server or world.
+        <p class="hero-sub">
+          Noxil Client combines a high-FPS Minecraft client with a brand-new original launcher—featuring built-in mod antivirus scanning, automatic crash fixes, and upcoming free server hosting.
         </p>
 
-        <div class="hero-btns" id="download-action">
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-primary-sq">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M21 15v4H3v-4"/>
+        <div class="hero-actions">
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="cta-hero-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span>Download for Windows</span>
-            <span class="ver">v1.3</span>
+            <span>Get Noxil Client</span>
           </a>
 
-          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-secondary-sq">
-            Join the Discord
+          <a href="#news" class="cta-hero-secondary">
+            <span>Read Dev Updates</span>
           </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>610 FPS</strong>
+            <span>#1 Benchmark Score</span>
+          </div>
+          <div class="stat-box">
+            <strong>3 Versions</strong>
+            <span>26.3 • 1.21.11 • 1.8.9</span>
+          </div>
+          <div class="stat-box">
+            <strong>Free Host</strong>
+            <span>Server Hosting Coming</span>
+          </div>
         </div>
       </div>
 
-      <div class="status-strip">
-        <span class="status-led"></span>
-        <span><strong>0</strong> <span class="muted">online</span></span>
-        <span><strong>0</strong> <span class="muted">playing</span></span>
-        <span><strong>0</strong> <span class="muted">parties</span></span>
+      <!-- Interactive Launcher Preview Card -->
+      <div class="launcher-preview">
+        <div class="lp-header">
+          <div class="lp-title">
+            <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="7.5" fill="#ffffff"/>
+              <ellipse cx="18" cy="18" rx="14" ry="3.8" transform="rotate(-22 18 18)" stroke="#a1a1aa" stroke-width="2"/>
+            </svg>
+            <span>NOXIL ORIGINAL LAUNCHER</span>
+          </div>
+          <span class="lp-badge">CUSTOM ENGINE</span>
+        </div>
+
+        <div class="version-selector" id="ver-selector">
+          <div class="ver-option selected" data-ver="26.3 Fabric">
+            <div class="ver-info">
+              <strong>Minecraft 26.3 Fabric</strong>
+              <small>Core integration complete &bull; Ready for polish</small>
+            </div>
+            <span class="ver-status done">FINISHED</span>
+          </div>
+
+          <div class="ver-option" data-ver="1.21.11">
+            <div class="ver-info">
+              <strong>Minecraft 1.21.11</strong>
+              <small>Final stretch &bull; Wrapping up last details</small>
+            </div>
+            <span class="ver-status almost">ALMOST DONE</span>
+          </div>
+
+          <div class="ver-option" data-ver="1.8.9 PvP">
+            <div class="ver-info">
+              <strong>Minecraft 1.8.9</strong>
+              <small>Classic PvP build &bull; Active development</small>
+            </div>
+            <span class="ver-status wip">IN PROGRESS</span>
+          </div>
+        </div>
+
+        <div class="lp-shields">
+          <div class="shield-chip">
+            <div class="shield-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Mod Antivirus</strong>
+              <div style="font-size:0.7rem;color:var(--text-dim);">Pre-launch file scan</div>
+            </div>
+          </div>
+
+          <div class="shield-chip">
+            <div class="shield-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Crash Fixer</strong>
+              <div style="font-size:0.7rem;color:var(--text-dim);">Stability &amp; log repair</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-launch-bar">
+          <span id="selected-profile">PROFILE: 26.3 Fabric</span>
+          <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Join Discord</a>
+        </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="sec-sq">
-      <div class="panel-sq">
-        <div class="panel-head">
-          <div>
-            <div class="panel-sub">PARTY FLOW</div>
-            <h2>How Noxil Works</h2>
-          </div>
-          <div class="panel-caption">NO EXTRA LOBBIES &bull; SYNCED STARTUP</div>
+    <!-- Bento Ecosystem -->
+    <section id="ecosystem" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Ecosystem &amp; Architecture</div>
+          <h2 class="section-title">Everything Built Into Noxil</h2>
         </div>
-        <div class="how-grid">
-          <div class="how-cell">
-            <h3>01 / Gather by the Fire</h3>
-            <p>Create or join a party around the campfire and check who is ready before launching.</p>
-          </div>
-          <div class="how-cell">
-            <h3>02 / Synced Launch</h3>
-            <p>When the party leader starts, everyone launches cleanly with matching game setup.</p>
-          </div>
-          <div class="how-cell">
-            <h3>03 / Jump Right In</h3>
-            <p>Connect together into the same world or server without waiting around in lobbies.</p>
-          </div>
+        <p class="section-note">
+          No bloated third-party base—every system is designed for clean performance, safety, and effortless multiplayer.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card col-7">
+          <span class="card-kicker highlight">ORIGINAL LAUNCHER</span>
+          <h3>Designed From Zero — Zero Horizon Base</h3>
+          <p>
+            We completely dropped Horizon to build our own original launcher from the ground up. Expect a clean, distinctive interface, instant profile switching, and smooth updates without legacy roadblocks.
+          </p>
+        </div>
+
+        <div class="bento-card col-5">
+          <span class="card-kicker">COMING SOON</span>
+          <h3>Free Minecraft Server Hosting</h3>
+          <p>
+            Spin up private worlds and play with friends completely free—no subscriptions, no complicated port forwarding, and seamless integration with Noxil.
+          </p>
+        </div>
+
+        <div class="bento-card col-4">
+          <span class="card-kicker">SECURITY</span>
+          <h3>Built-in Mod Antivirus</h3>
+          <p>
+            Automatically scans mods and added files before launch to flag suspicious payloads and keep your account safe.
+          </p>
+        </div>
+
+        <div class="bento-card col-4">
+          <span class="card-kicker">STABILITY</span>
+          <h3>Smart Crash Fixes</h3>
+          <p>
+            Detects broken mod setups and common runtime errors before they ruin your session, keeping frame pacing rock solid.
+          </p>
+        </div>
+
+        <div class="bento-card col-4">
+          <span class="card-kicker">MULTI-VERSION</span>
+          <h3>26.3, 1.21.11 &amp; 1.8.9</h3>
+          <p>
+            26.3 Fabric is finished, 1.21.11 is nearly complete, and 1.8.9 is actively being built for competitive PvP.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="benchmark" class="sec-sq">
-      <div class="panel-sq">
-        <div class="panel-head">
-          <div>
-            <div class="panel-sub">FPS COMPARISON</div>
-            <h2>Client Benchmark</h2>
+    <!-- News Section -->
+    <section id="news" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Official Announcements</div>
+          <h2 class="section-title">Development News</h2>
+        </div>
+        <p class="section-note">
+          Latest progress reports on our new launcher, client versions, security tools, and server hosting.
+        </p>
+      </div>
+
+      <div class="news-grid">
+        <!-- Announcement 1 -->
+        <article class="news-card featured">
+          <div class="news-top">
+            <span class="news-pill">MAJOR UPDATE</span>
+            <span class="news-pill alt">LAUNCHER &amp; VERSIONS</span>
           </div>
-          <div class="panel-caption">TORI &bull; MILLIDALAUNCHER &bull; ONECLIENT</div>
+          <h3>Moving Away from Horizon, Version Progress &amp; Our Brand-New Original Launcher</h3>
+          <p>
+            We’ve made the decision to stop using Horizon as our base—maintaining and building on top of it became practically impossible due to its complexity and constant friction. Moving forward on a clean foundation lets us ship faster and build something truly ours.
+          </p>
+          <div class="news-subgrid">
+            <div class="news-subbox">
+              <strong>26.3 Fabric — Finished</strong>
+              <span>Core integration and features are completely wrapped up and ready for testing and polish.</span>
+            </div>
+            <div class="news-subbox">
+              <strong>1.21.11 — Almost Done</strong>
+              <span>Nearly all core work is complete—we are in the final stretch wrapping up the remaining details.</span>
+            </div>
+            <div class="news-subbox">
+              <strong>1.8.9 &amp; Original Launcher</strong>
+              <span>Actively developing 1.8.9 alongside programming a super original, great-looking launcher from scratch.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Announcement 2 -->
+        <article class="news-card">
+          <div class="news-top">
+            <span class="news-pill">LAUNCHER SECURITY</span>
+            <span class="news-pill alt">IN DEVELOPMENT</span>
+          </div>
+          <h3>Built-in Mod Antivirus &amp; Crash Fixes Coming to the Launcher</h3>
+          <p>
+            We’re building two essential safeguards directly into the Noxil Client launcher: a <strong>Mod Antivirus Scanner</strong> that checks mods and files before launch to flag unsafe payloads early, and <strong>Crash Fixes</strong> designed to catch broken setups and prevent sudden mid-game exits.
+          </p>
+        </article>
+
+        <!-- Announcement 3 -->
+        <article class="news-card">
+          <div class="news-top">
+            <span class="news-pill">MULTIPLAYER</span>
+            <span class="news-pill alt">COMING SOON</span>
+          </div>
+          <h3>Free Minecraft Server Hosting Is Coming to Noxil Client</h3>
+          <p>
+            Playing with friends shouldn’t require expensive monthly subscriptions or complicated port forwarding. Once our core launcher and version milestones are locked in, we’ll roll out <strong>Free Server Hosting</strong> integrated right into the Noxil ecosystem across 26.3 Fabric, 1.21.11, and 1.8.9.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Benchmark Section -->
+    <section id="benchmark" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Frame Rate Comparison</div>
+          <h2 class="section-title">Noxil Client vs. Other Clients</h2>
+        </div>
+        <p class="section-note">
+          Tested under identical settings. Closest competitors: Tori Client, MillidaLauncher, and OneClient.
+        </p>
+      </div>
+
+      <div class="bench-shell">
+        <div class="bench-bar-top">
+          <span>Higher FPS = smoother frame pacing &amp; lower input latency</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;">NOXIL #1 (610 FPS)</span>
         </div>
 
-        <div class="bench-list" id="bench-list"></div>
+        <div class="bench-rows" id="bench-rows"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 Noxil Client &bull; <a href="#how-it-works">How it works</a> &bull; <a href="#benchmark">Benchmark</a> &bull; <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
+    © 2026 Noxil Client (noxilclient.github.io) &bull;
+    <a href="#ecosystem">Features</a> &bull;
+    <a href="#news">News</a> &bull;
+    <a href="#benchmark">Benchmark</a> &bull;
+    <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
 
   <script>
+    // Original Interactive Orbital & Starfield Canvas (No Campfire)
     (function () {
-      const canvas = document.getElementById('world-canvas');
+      const canvas = document.getElementById('cosmos-canvas');
       const ctx = canvas.getContext('2d');
       let W = 0;
       let H = 0;
       let stars = [];
-      let sparks = [];
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -595,341 +1182,212 @@
         canvas.width = Math.floor(W * dpr);
         canvas.height = Math.floor(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        buildStars();
+        createStars();
       }
 
-      function buildStars() {
+      function createStars() {
+        const count = Math.min(220, Math.max(100, Math.floor((W * H) / 8500)));
         stars = [];
-        const count = Math.floor((W * H) / 9500);
         for (let i = 0; i < count; i++) {
+          const depth = Math.random();
           stars.push({
-            x: Math.floor(Math.random() * W),
-            y: Math.floor(Math.random() * (H * 0.56)),
-            size: Math.random() > 0.72 ? 3 : 2,
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.5 + depth * 1.5,
+            vy: 0.08 + depth * 0.34,
+            depth,
+            alpha: 0.2 + depth * 0.75,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.015 + Math.random() * 0.03
+            twinkle: 0.008 + Math.random() * 0.02
           });
         }
       }
 
-      function initSparks() {
-        sparks = [];
-        for (let i = 0; i < 28; i++) {
-          spawnSpark(i, true);
-        }
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / Math.max(1, W) - 0.5) * 28;
+        targetY = (e.clientY / Math.max(1, H) - 0.5) * 20;
+      });
+
+      function drawOrbitRings(t) {
+        const cx = W * 0.78 + mouseX * 0.8;
+        const cy = H * 0.24 + mouseY * 0.8;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.34 + Math.sin(t * 0.00025) * 0.03);
+
+        // Subtle Saturn-inspired orbital ellipses
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 260, 68, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 360, 96, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Orbiting satellite dot
+        const angle = t * 0.00045;
+        const sx = Math.cos(angle) * 260;
+        const sy = Math.sin(angle) * 68;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
       }
 
-      function spawnSpark(idx, randomHeight) {
-        const cx = W * 0.5;
-        const cy = H * 0.79;
-        sparks[idx] = {
-          x: cx + (Math.random() - 0.5) * 30,
-          y: randomHeight ? cy - Math.random() * 210 : cy - 10,
-          vx: (Math.random() - 0.5) * 0.65,
-          vy: -(0.75 + Math.random() * 1.55),
-          size: Math.random() > 0.55 ? 4 : 3,
-          life: 0.45 + Math.random() * 0.55,
-          color: Math.random() > 0.35 ? '#fb923c' : '#facc15'
-        };
-      }
-
-      function drawDetailedPine(x, baseY, scale) {
-        const px = Math.max(4, Math.round(6 * scale));
-        ctx.fillStyle = '#2d2118';
-        ctx.fillRect(Math.round(x - px * 0.6), Math.round(baseY - px * 2.2), Math.round(px * 1.2), Math.round(px * 2.2));
-
-        const layers = [
-          { cols: 7, rows: 2, offsetRows: 2, tone: '#101a19' },
-          { cols: 6, rows: 2, offsetRows: 4, tone: '#142120' },
-          { cols: 5, rows: 2, offsetRows: 6, tone: '#182826' },
-          { cols: 3, rows: 2, offsetRows: 8, tone: '#1d302e' },
-          { cols: 1, rows: 1, offsetRows: 9, tone: '#233a37' }
-        ];
-
-        for (const l of layers) {
-          const w = l.cols * px;
-          const h = l.rows * px;
-          const bx = Math.round(x - w / 2);
-          const by = Math.round(baseY - l.offsetRows * px);
-          ctx.fillStyle = l.tone;
-          ctx.fillRect(bx, by, w, h);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-          ctx.fillRect(bx, by, w, Math.max(2, Math.floor(px * 0.35)));
-        }
-      }
-
-      function drawVoxelLogBench(x, y, width, height) {
-        const bx = Math.round(x);
-        const by = Math.round(y);
-        const bw = Math.round(width);
-        const bh = Math.round(height);
-
-        ctx.fillStyle = '#3b2b1e';
-        ctx.fillRect(bx, by, bw, bh);
-
-        ctx.fillStyle = '#291d14';
-        for (let rx = bx + 8; rx < bx + bw - 8; rx += 18) {
-          ctx.fillRect(rx, by + 6, 10, 4);
-          ctx.fillRect(rx + 5, by + 13, 9, 4);
-        }
-
-        ctx.fillStyle = '#523d2c';
-        ctx.fillRect(bx, by, bw, 5);
-      }
-
-      function render(now) {
+      function loop(t) {
         ctx.clearRect(0, 0, W, H);
+        mouseX += (targetX - mouseX) * 0.05;
+        mouseY += (targetY - mouseY) * 0.05;
 
-        const sky = ctx.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, '#080b11');
-        sky.addColorStop(0.52, '#121923');
-        sky.addColorStop(1, '#192029');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, H);
+        drawOrbitRings(t);
 
-        for (const st of stars) {
-          st.phase += st.speed;
-          const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(st.phase));
-          ctx.fillStyle = `rgba(232, 240, 255, ${alpha.toFixed(2)})`;
-          ctx.fillRect(st.x, st.y, st.size, st.size);
-        }
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y += s.vy;
+          s.phase += s.twinkle;
 
-        const moonX = Math.round(W * 0.71);
-        const moonY = Math.round(H * 0.11);
-        ctx.fillStyle = 'rgba(220, 232, 252, 0.07)';
-        ctx.fillRect(moonX - 28, moonY - 28, 96, 96);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(moonX, moonY, 40, 40);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillRect(moonX + 8, moonY + 10, 8, 8);
-        ctx.fillRect(moonX + 22, moonY + 22, 10, 8);
-
-        const drift = Math.sin(now * 0.00015) * 18;
-        ctx.fillStyle = 'rgba(30, 38, 50, 0.72)';
-        ctx.fillRect(Math.round(W * 0.17 + drift), Math.round(H * 0.14), 124, 14);
-        ctx.fillRect(Math.round(W * 0.20 + drift), Math.round(H * 0.14) - 10, 74, 10);
-
-        ctx.fillRect(Math.round(W * 0.55 - drift * 0.7), Math.round(H * 0.20), 148, 14);
-        ctx.fillRect(Math.round(W * 0.59 - drift * 0.7), Math.round(H * 0.20) - 10, 86, 10);
-
-        const blockStep = 32;
-        for (let x = 0; x < W + blockStep; x += blockStep) {
-          const farH = Math.round((H * 0.54 + Math.sin(x * 0.0038 + 0.8) * 58 + Math.cos(x * 0.009) * 20) / 16) * 16;
-          ctx.fillStyle = '#11171f';
-          ctx.fillRect(x, farH, blockStep + 1, H - farH);
-
-          const midH = Math.round((H * 0.62 + Math.sin(x * 0.0052 + 2.1) * 44 + Math.cos(x * 0.013) * 16) / 16) * 16;
-          ctx.fillStyle = '#151d26';
-          ctx.fillRect(x, midH, blockStep + 1, H - midH);
-        }
-
-        const groundTop = Math.round(H * 0.72);
-        ctx.fillStyle = '#181f27';
-        ctx.fillRect(0, groundTop, W, H - groundTop);
-
-        for (let gx = 0; gx < W; gx += 48) {
-          for (let gy = groundTop; gy < H; gy += 32) {
-            if (((gx * 13 + gy * 7) % 5) === 0) {
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
-              ctx.fillRect(gx, gy, 24, 12);
-            }
-          }
-        }
-
-        const cx = W * 0.5;
-        const cy = H * 0.79;
-        const pulse = 1 + Math.sin(now * 0.012) * 0.08;
-        const glow = ctx.createRadialGradient(cx, cy - 8, 6, cx, cy, 260 * pulse);
-        glow.addColorStop(0, 'rgba(255, 145, 38, 0.36)');
-        glow.addColorStop(0.55, 'rgba(217, 92, 24, 0.13)');
-        glow.addColorStop(1, 'rgba(24, 31, 39, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(cx - 280, cy - 230, 560, 330);
-
-        const pines = [
-          { x: W * 0.04, y: groundTop - 10, s: 1.45 },
-          { x: W * 0.12, y: groundTop - 22, s: 1.2 },
-          { x: W * 0.21, y: groundTop - 32, s: 0.98 },
-          { x: W * 0.29, y: groundTop - 38, s: 0.82 },
-          { x: W * 0.72, y: groundTop - 36, s: 0.86 },
-          { x: W * 0.81, y: groundTop - 22, s: 1.18 },
-          { x: W * 0.90, y: groundTop - 8,  s: 1.45 },
-          { x: W * 0.97, y: groundTop + 16, s: 1.72 }
-        ];
-        for (const p of pines) {
-          drawDetailedPine(p.x, p.y, p.s);
-        }
-
-        ctx.fillStyle = '#0f1418';
-        ctx.fillRect(0, H - 110, 96, 110);
-        ctx.fillRect(W - 132, H - 175, 132, 175);
-        ctx.fillRect(W - 210, H - 88, 84, 88);
-
-        const benchW = Math.min(216, W * 0.165);
-        const benchH = 22;
-        const benchY = Math.round(cy + 14);
-        drawVoxelLogBench(cx - benchW - 68, benchY, benchW, benchH);
-        drawVoxelLogBench(cx + 68, benchY, benchW, benchH);
-
-        ctx.fillStyle = '#4b515a';
-        ctx.fillRect(Math.round(cx - 34), Math.round(cy + 20), 12, 10);
-        ctx.fillRect(Math.round(cx + 22), Math.round(cy + 20), 12, 10);
-        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 27), 12, 9);
-        ctx.fillRect(Math.round(cx + 6),  Math.round(cy + 27), 12, 9);
-
-        ctx.fillStyle = '#4c3322';
-        ctx.fillRect(Math.round(cx - 24), Math.round(cy + 14), 48, 10);
-        ctx.fillStyle = '#362316';
-        ctx.fillRect(Math.round(cx - 18), Math.round(cy + 8), 36, 8);
-
-        const f1 = Math.sin(now * 0.015) * 6;
-        const f2 = Math.cos(now * 0.021) * 5;
-        const f3 = Math.sin(now * 0.011 + 1.2) * 4;
-        const fireBase = Math.round(cy + 8);
-
-        ctx.fillStyle = '#ea580c';
-        ctx.fillRect(Math.round(cx - 18), Math.round(fireBase - 22 + f3 * 0.5), 36, 22);
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(Math.round(cx - 13), Math.round(fireBase - 40 + f1), 26, 20);
-        ctx.fillRect(Math.round(cx - 8),  Math.round(fireBase - 54 + f2), 16, 16);
-
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(Math.round(cx - 10), Math.round(fireBase - 16 + f2 * 0.4), 20, 16);
-        ctx.fillRect(Math.round(cx - 6),  Math.round(fireBase - 29 + f1 * 0.7), 12, 14);
-
-        ctx.fillStyle = '#fef9c3';
-        ctx.fillRect(Math.round(cx - 4),  Math.round(fireBase - 12), 8, 10);
-
-        for (let i = 0; i < sparks.length; i++) {
-          const sp = sparks[i];
-          sp.x += sp.vx + Math.sin(now * 0.005 + i) * 0.25;
-          sp.y += sp.vy;
-          sp.life -= 0.0075;
-
-          if (sp.life <= 0 || sp.y < H * 0.34) {
-            spawnSpark(i, false);
-            continue;
+          if (s.y > H + 4) {
+            s.y = -4;
+            s.x = Math.random() * W;
           }
 
-          ctx.globalAlpha = Math.max(0, sp.life);
-          ctx.fillStyle = sp.color;
-          ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
-        }
-        ctx.globalAlpha = 1;
+          const px = s.x + mouseX * s.depth;
+          const py = s.y + mouseY * s.depth;
+          const a = Math.min(1, s.alpha * (0.72 + 0.28 * Math.sin(s.phase)));
 
-        requestAnimationFrame(render);
+          ctx.beginPath();
+          ctx.arc(px, py, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(loop);
       }
 
       resize();
-      initSparks();
       window.addEventListener('resize', resize);
-      requestAnimationFrame(render);
+      requestAnimationFrame(loop);
     })();
 
+    // Interactive Version Selector in Hero Launcher Card
+    document.querySelectorAll('.ver-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.ver-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        document.getElementById('selected-profile').textContent = `PROFILE: ${opt.dataset.ver}`;
+      });
+    });
+
+    // Benchmark Rendering with All Client Icons
     (function () {
-      function makeClientIcon(src, fallbackText) {
-        return `<img src="${src}" alt="${fallbackText} icon" onerror="this.remove(); this.parentElement.innerHTML='<span style=&quot;font-family:\x27Silkscreen\x27,monospace;font-size:10px;color:#ffffff;&quot;>${fallbackText}</span>';" />`;
+      function clientImg(src, label) {
+        return `<img src="${src}" alt="${label} icon" onerror="this.remove(); this.parentElement.innerHTML='<span style=&quot;font-family:\x27JetBrains Mono\x27,monospace;font-size:11px;font-weight:700;color:#fff;&quot;>${label}</span>';" />`;
       }
 
-      const clients = [
+      const data = [
         {
           name: 'Noxil Client',
           fps: 610,
-          tag: '#1',
-          tagCls: 'top',
-          rowCls: 'is-noxil',
-          sub: 'Low overhead & party launch',
-          icon: `<svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <path d="M4 17C2.5 15.5 5 11.5 11.5 9.2" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="square"/>
-            <circle cx="14" cy="14" r="5.6" fill="#ffffff"/>
-            <path d="M19.6 10.6C23 10.3 24.8 11.8 23.2 14.8C21.5 17.8 16 20 9.8 20.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="square"/>
+          badge: 'Top #1',
+          badgeCls: 'gold',
+          rowCls: 'top-noxil',
+          desc: 'Custom engine • Low overhead & high frame stability',
+          icon: `<svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="8" fill="#ffffff"/>
+            <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="#a1a1aa" stroke-width="2"/>
           </svg>`
         },
         {
           name: 'Tori Client',
           fps: 410,
-          tag: 'RIVAL',
-          tagCls: 'rival',
-          rowCls: 'is-rival',
-          sub: 'Lightweight client build',
-          icon: makeClientIcon('image_a0e086.png', 'TORI')
+          badge: 'Closest',
+          badgeCls: '',
+          rowCls: 'rival',
+          desc: 'Closest rival • Lightweight client build',
+          icon: clientImg('image_a0e086.png', 'TORI')
         },
         {
           name: 'MillidaLauncher',
           fps: 398,
-          tag: 'RIVAL',
-          tagCls: 'rival',
-          rowCls: 'is-rival',
-          iconCls: 'millida-box',
-          sub: 'Between Tori Client & OneClient',
-          icon: makeClientIcon('image_ed0ca5.png', 'MILLIDA')
+          badge: 'Closest',
+          badgeCls: '',
+          rowCls: 'rival',
+          logoCls: 'pixel-clean',
+          desc: 'Between Tori Client & OneClient',
+          icon: `<img src="image_ed0ca5.png" alt="MillidaLauncher icon" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;44&quot; height=&quot;44&quot; viewBox=&quot;0 0 16 16&quot; style=&quot;shape-rendering:crispEdges;&quot;><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;16&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;0&quot; y=&quot;2&quot; width=&quot;16&quot; height=&quot;12&quot; fill=&quot;#49b63c&quot;/><rect x=&quot;2&quot; y=&quot;0&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#73d465&quot;/><rect x=&quot;2&quot; y=&quot;15&quot; width=&quot;12&quot; height=&quot;1&quot; fill=&quot;#2d8225&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;9&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;9&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;10&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;6&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;11&quot; y=&quot;3&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;9&quot; y=&quot;5&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/><rect x=&quot;7&quot; y=&quot;7&quot; width=&quot;2&quot; height=&quot;2&quot; fill=&quot;#ffffff&quot;/></svg>';" />`
         },
         {
           name: 'OneClient',
           fps: 385,
-          tag: 'RIVAL',
-          tagCls: 'rival',
-          rowCls: 'is-rival',
-          sub: 'Streamlined launcher build',
-          icon: makeClientIcon('image_a0e3a7.png', 'ONE')
+          badge: 'Closest',
+          badgeCls: '',
+          rowCls: 'rival',
+          desc: 'Closest rival • Streamlined launcher',
+          icon: clientImg('image_a0e3a7.png', 'ONE')
         },
         {
           name: 'Dawn Client',
           fps: 350,
-          tag: 'CLIENT',
-          tagCls: '',
+          badge: 'Client',
+          badgeCls: '',
           rowCls: '',
-          sub: 'Mod & PvP client',
-          icon: makeClientIcon('image_a0e38a.png', 'DAWN')
+          desc: 'Mod & PvP client',
+          icon: clientImg('image_a0e38a.png', 'DAWN')
         },
         {
           name: 'NoRisk Client',
           fps: 325,
-          tag: 'CLIENT',
-          tagCls: '',
+          badge: 'Client',
+          badgeCls: '',
           rowCls: '',
-          sub: 'Modpack & HUD suite',
-          icon: makeClientIcon('image_a0e3cc.png', 'NR')
+          desc: 'Modpack & overlay suite',
+          icon: clientImg('image_a0e3cc.png', 'NR')
         },
         {
           name: 'Lunar Client',
           fps: 290,
-          tag: 'HEAVY',
-          tagCls: '',
+          badge: 'Heavy',
+          badgeCls: '',
           rowCls: '',
-          sub: 'Full cosmetics & launcher suite',
-          icon: makeClientIcon('image_a0e0bd.png', 'LNR')
+          desc: 'Full cosmetics & launcher suite',
+          icon: clientImg('image_a0e0bd.png', 'LUNAR')
         }
       ];
 
-      const list = document.getElementById('bench-list');
-      const maxFps = Math.max(...clients.map(c => c.fps));
+      const container = document.getElementById('bench-rows');
+      const max = Math.max(...data.map(d => d.fps));
 
-      list.innerHTML = clients.map(c => {
-        const pct = Math.max(24, Math.round((c.fps / maxFps) * 100));
+      container.innerHTML = data.map(item => {
+        const pct = Math.max(24, Math.round((item.fps / max) * 100));
         return `
-          <div class="bench-row ${c.rowCls}">
-            <div class="bench-left">
-              <div class="bench-icon ${c.iconCls || ''}">${c.icon}</div>
+          <div class="b-row ${item.rowCls}">
+            <div class="b-client">
+              <div class="b-logo ${item.logoCls || ''}">${item.icon}</div>
               <div>
-                <div class="bench-name-line">
-                  <span>${c.name}</span>
-                  ${c.tag ? `<span class="bench-tag ${c.tagCls}">${c.tag}</span>` : ''}
+                <div class="b-name">
+                  <span>${item.name}</span>
+                  <span class="b-badge ${item.badgeCls}">${item.badge}</span>
                 </div>
-                <div class="bench-sub">${c.sub}</div>
+                <div class="b-desc">${item.desc}</div>
               </div>
             </div>
-            <div class="bench-track">
-              <div class="bench-fill" data-width="${pct}"></div>
+            <div class="b-progress">
+              <div class="b-fill" data-pct="${pct}"></div>
             </div>
-            <div class="bench-fps">${c.fps} FPS</div>
+            <div class="b-fps">${item.fps} FPS</div>
           </div>
         `;
       }).join('');
 
       requestAnimationFrame(() => {
-        document.querySelectorAll('.bench-fill').forEach(bar => {
-          bar.style.width = `${bar.dataset.width}%`;
+        document.querySelectorAll('.b-fill').forEach(el => {
+          el.style.width = `${el.dataset.pct}%`;
         });
       });
     })();
