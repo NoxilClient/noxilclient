@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Noxil Client — Next-Gen Minecraft Client &amp; Original Launcher</title>
   <meta name="google-site-verification" content="C-coubP0ezr3zNbqv3HsPuMl9eZCJyWSmEqAWcMN_xg" />
-  <meta name="description" content="Noxil Client — High-FPS Minecraft client, brand-new original launcher, built-in mod antivirus, crash fixes, and upcoming free server hosting." />
+  <meta name="description" content="Noxil Client — High-FPS Minecraft client, original launcher built from scratch, built-in mod antivirus, crash fixes, and upcoming free server hosting." />
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
@@ -16,19 +16,17 @@
 
   <style>
     :root {
-      --bg: #050507;
-      --bg-elevated: #0b0b10;
-      --surface: rgba(14, 14, 20, 0.72);
-      --surface-strong: rgba(20, 20, 28, 0.9);
+      --bg: #040406;
+      --bg-elevated: #0a0a0f;
+      --surface: rgba(15, 15, 22, 0.72);
+      --surface-strong: rgba(22, 22, 32, 0.92);
       --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.26);
+      --border-hover: rgba(255, 255, 255, 0.28);
       --text: #ffffff;
       --text-dim: #a1a1aa;
-      --text-mute: #646470;
-      --accent: #ffffff;
-      --accent-glow: rgba(255, 255, 255, 0.16);
+      --text-mute: #686876;
       --emerald: #34d399;
-      --amber: #fbbf24;
+      --rose: #fb7185;
       --sky: #38bdf8;
     }
 
@@ -52,7 +50,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Orbital Space Canvas */
+    /* Cosmos & Orbital Canvas */
     #cosmos-canvas {
       position: fixed;
       inset: 0;
@@ -62,16 +60,16 @@
       pointer-events: none;
     }
 
-    /* Ambient Radial Glows */
-    .ambient-light {
+    /* Spotlight & Ambient Lighting */
+    .spotlight-layer {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(255, 255, 255, 0.09), transparent 70%),
-        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.05), transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(255, 255, 255, 0.04), transparent 50%);
+        radial-gradient(620px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.06), transparent 65%),
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(255, 255, 255, 0.09), transparent 72%),
+        radial-gradient(circle at 88% 28%, rgba(56, 189, 248, 0.05), transparent 45%);
     }
 
     /* Floating Pill Navbar */
@@ -79,7 +77,7 @@
       position: sticky;
       top: 16px;
       z-index: 50;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -88,15 +86,15 @@
       height: 66px;
       padding: 0 22px;
       border-radius: 18px;
-      background: rgba(10, 10, 15, 0.76);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(9, 9, 14, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72);
     }
 
     .brand {
@@ -112,10 +110,10 @@
       height: 36px;
       border-radius: 11px;
       background: #ffffff;
-      color: #050507;
+      color: #040406;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.26);
       flex-shrink: 0;
     }
 
@@ -177,7 +175,7 @@
       padding: 8px 17px;
       border-radius: 11px;
       background: #ffffff;
-      color: #050507;
+      color: #040406;
       font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
@@ -189,18 +187,17 @@
       box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
     }
 
-    /* Layout Container */
     .container {
       position: relative;
       z-index: 2;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      padding: 84px 0 76px;
+      padding: 86px 0 78px;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
       gap: 48px;
@@ -216,7 +213,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-dim);
       margin-bottom: 24px;
     }
@@ -231,9 +228,9 @@
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.85rem, 5.2vw, 4.6rem);
+      font-size: clamp(2.9rem, 5.4vw, 4.7rem);
       font-weight: 700;
-      line-height: 1.03;
+      line-height: 1.02;
       letter-spacing: -0.04em;
       margin-bottom: 22px;
     }
@@ -248,9 +245,9 @@
     .hero-sub {
       font-size: 1.04rem;
       color: var(--text-dim);
-      max-width: 520px;
+      max-width: 530px;
       margin-bottom: 34px;
-      line-height: 1.65;
+      line-height: 1.66;
     }
 
     .hero-actions {
@@ -268,7 +265,7 @@
       padding: 15px 26px;
       border-radius: 14px;
       background: #ffffff;
-      color: #050507;
+      color: #040406;
       font-weight: 700;
       font-size: 0.94rem;
       text-decoration: none;
@@ -278,7 +275,7 @@
 
     .cta-hero-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(255, 255, 255, 0.24);
+      box-shadow: 0 18px 44px rgba(255, 255, 255, 0.25);
     }
 
     .cta-hero-secondary {
@@ -328,13 +325,13 @@
     /* Interactive Original Launcher Preview Card */
     .launcher-preview {
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(22, 22, 30, 0.85), rgba(10, 10, 14, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(160deg, rgba(24, 24, 34, 0.88), rgba(9, 9, 14, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(24px);
       padding: 24px;
       box-shadow:
-        0 35px 90px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 35px 95px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .lp-header {
@@ -359,7 +356,7 @@
     .lp-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.35);
@@ -377,6 +374,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 13px 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
@@ -388,7 +386,11 @@
     .ver-option:hover,
     .ver-option.selected {
       background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .ver-option.is-fake {
+      opacity: 0.78;
     }
 
     .ver-info strong {
@@ -399,34 +401,29 @@
 
     .ver-info small {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-dim);
     }
 
     .ver-status {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .ver-status.done {
-      background: rgba(52, 211, 153, 0.14);
+      background: rgba(52, 211, 153, 0.15);
       color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
-    .ver-status.almost {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--sky);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .ver-status.wip {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+    .ver-status.fake {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--rose);
+      border: 1px solid rgba(251, 113, 133, 0.35);
     }
 
     .lp-shields {
@@ -466,29 +463,41 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: #ffffff;
-      color: #050507;
+      color: #040406;
     }
 
     .lp-launch-bar span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
     .lp-launch-bar a {
       padding: 8px 16px;
       border-radius: 9px;
-      background: #050507;
+      background: #040406;
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
     }
 
-    /* Section Headings */
+    /* Sections & Reveal */
     .section {
-      padding: 84px 0;
+      padding: 88px 0;
       border-top: 1px solid var(--border);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-head {
@@ -512,7 +521,7 @@
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
       font-weight: 700;
       letter-spacing: -0.03em;
     }
@@ -520,10 +529,10 @@
     .section-note {
       font-size: 0.9rem;
       color: var(--text-dim);
-      max-width: 440px;
+      max-width: 450px;
     }
 
-    /* Bento Grid Ecosystem */
+    /* Bento Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -536,7 +545,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
       padding: 28px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .bento-card:hover {
@@ -565,13 +574,13 @@
     }
 
     .card-kicker.highlight {
-      background: rgba(255, 255, 255, 0.92);
-      color: #050507;
+      background: #ffffff;
+      color: #040406;
     }
 
     .bento-card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -579,7 +588,7 @@
     .bento-card p {
       font-size: 0.92rem;
       color: var(--text-dim);
-      line-height: 1.65;
+      line-height: 1.66;
     }
 
     /* News Section */
@@ -595,16 +604,17 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
       padding: 30px;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .news-card:hover {
       border-color: var(--border-hover);
+      transform: translateY(-2px);
     }
 
     .news-card.featured {
       border-color: rgba(255, 255, 255, 0.24);
-      background: linear-gradient(145deg, rgba(24, 24, 34, 0.85), rgba(12, 12, 18, 0.9));
+      background: linear-gradient(145deg, rgba(24, 24, 36, 0.88), rgba(11, 11, 17, 0.92));
     }
 
     .news-top {
@@ -622,12 +632,12 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: #ffffff;
-      color: #050507;
+      color: #040406;
       text-transform: uppercase;
     }
 
     .news-pill.alt {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text-dim);
       border: 1px solid var(--border);
     }
@@ -659,6 +669,11 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
+    }
+
+    .news-subbox.fake-box {
+      border-color: rgba(251, 113, 133, 0.28);
+      background: rgba(251, 113, 133, 0.04);
     }
 
     .news-subbox strong {
@@ -722,7 +737,7 @@
     }
 
     .b-row.top-noxil {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
       border: 1.5px solid #ffffff;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
@@ -783,7 +798,7 @@
 
     .b-badge.gold {
       background: #ffffff;
-      color: #050507;
+      color: #040406;
     }
 
     .b-desc {
@@ -823,7 +838,6 @@
       color: #ffffff;
     }
 
-    /* Footer */
     footer {
       position: relative;
       z-index: 2;
@@ -861,7 +875,7 @@
 </head>
 <body>
   <canvas id="cosmos-canvas"></canvas>
-  <div class="ambient-light"></div>
+  <div class="spotlight-layer" id="spotlight"></div>
 
   <header>
     <div class="nav-bar">
@@ -869,8 +883,8 @@
         <span class="brand-mark">
           <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <path d="M5.5 21.5C3.5 19.5 6.5 14.5 15 11.5" stroke="#71717a" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="18" cy="18" r="7.4" fill="#050507"/>
-            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#050507" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="7.4" fill="#040406"/>
+            <path d="M25.2 13.4C29.5 13 31.8 15 29.8 18.8C27.6 22.6 20.5 25.5 12.5 26" stroke="#040406" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="brand-title">Noxil <span>Client</span></span>
@@ -896,7 +910,7 @@
       <div>
         <div class="status-pill">
           <span class="pulse"></span>
-          <span>ORIGINAL LAUNCHER IN DEVELOPMENT &bull; NO HORIZON BASE</span>
+          <span>ORIGINAL LAUNCHER IN PROGRESS &bull; NO HORIZON BASE</span>
         </div>
 
         <h1>
@@ -905,7 +919,7 @@
         </h1>
 
         <p class="hero-sub">
-          Noxil Client combines a high-FPS Minecraft client with a brand-new original launcher—featuring built-in mod antivirus scanning, automatic crash fixes, and upcoming free server hosting.
+          Noxil Client pairs high-FPS performance with a brand-new original launcher—featuring built-in mod antivirus scanning, smart crash fixes, and upcoming free server hosting.
         </p>
 
         <div class="hero-actions">
@@ -929,8 +943,8 @@
             <span>#1 Benchmark Score</span>
           </div>
           <div class="stat-box">
-            <strong>3 Versions</strong>
-            <span>26.3 • 1.21.11 • 1.8.9</span>
+            <strong>26.3 Fabric</strong>
+            <span>Completed Build</span>
           </div>
           <div class="stat-box">
             <strong>Free Host</strong>
@@ -939,7 +953,7 @@
         </div>
       </div>
 
-      <!-- Interactive Launcher Preview Card -->
+      <!-- Interactive Launcher Preview -->
       <div class="launcher-preview">
         <div class="lp-header">
           <div class="lp-title">
@@ -953,28 +967,28 @@
         </div>
 
         <div class="version-selector" id="ver-selector">
-          <div class="ver-option selected" data-ver="26.3 Fabric">
+          <div class="ver-option selected" data-ver="26.3 Fabric (REAL)">
             <div class="ver-info">
               <strong>Minecraft 26.3 Fabric</strong>
-              <small>Core integration complete &bull; Ready for polish</small>
+              <small>Real build &bull; Completed &amp; ready</small>
             </div>
             <span class="ver-status done">FINISHED</span>
           </div>
 
-          <div class="ver-option" data-ver="1.21.11">
+          <div class="ver-option is-fake" data-ver="1.21.11 (FAKE)">
             <div class="ver-info">
               <strong>Minecraft 1.21.11</strong>
-              <small>Final stretch &bull; Wrapping up last details</small>
+              <small>Fake / not a real release</small>
             </div>
-            <span class="ver-status almost">ALMOST DONE</span>
+            <span class="ver-status fake">FAKE</span>
           </div>
 
-          <div class="ver-option" data-ver="1.8.9 PvP">
+          <div class="ver-option is-fake" data-ver="1.8.9 (FAKE)">
             <div class="ver-info">
               <strong>Minecraft 1.8.9</strong>
-              <small>Classic PvP build &bull; Active development</small>
+              <small>Fake / not a real release</small>
             </div>
-            <span class="ver-status wip">IN PROGRESS</span>
+            <span class="ver-status fake">FAKE</span>
           </div>
         </div>
 
@@ -1005,14 +1019,14 @@
         </div>
 
         <div class="lp-launch-bar">
-          <span id="selected-profile">PROFILE: 26.3 Fabric</span>
+          <span id="selected-profile">PROFILE: 26.3 Fabric (REAL)</span>
           <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Join Discord</a>
         </div>
       </div>
     </section>
 
     <!-- Bento Ecosystem -->
-    <section id="ecosystem" class="section">
+    <section id="ecosystem" class="section reveal">
       <div class="section-head">
         <div>
           <div class="eyebrow">Ecosystem &amp; Architecture</div>
@@ -1028,7 +1042,7 @@
           <span class="card-kicker highlight">ORIGINAL LAUNCHER</span>
           <h3>Designed From Zero — Zero Horizon Base</h3>
           <p>
-            We completely dropped Horizon to build our own original launcher from the ground up. Expect a clean, distinctive interface, instant profile switching, and smooth updates without legacy roadblocks.
+            We completely dropped Horizon to build our own super original, great-looking launcher from the ground up. Expect a clean interface, smooth controls, and zero generic copy-paste feel.
           </p>
         </div>
 
@@ -1036,7 +1050,7 @@
           <span class="card-kicker">COMING SOON</span>
           <h3>Free Minecraft Server Hosting</h3>
           <p>
-            Spin up private worlds and play with friends completely free—no subscriptions, no complicated port forwarding, and seamless integration with Noxil.
+            Spin up worlds and play with friends completely free—no expensive monthly fees, no complicated port forwarding, and seamless integration with Noxil.
           </p>
         </div>
 
@@ -1044,7 +1058,7 @@
           <span class="card-kicker">SECURITY</span>
           <h3>Built-in Mod Antivirus</h3>
           <p>
-            Automatically scans mods and added files before launch to flag suspicious payloads and keep your account safe.
+            Automatically scans mods and added files before launch to flag suspicious payloads early and keep your setup safe.
           </p>
         </div>
 
@@ -1052,60 +1066,58 @@
           <span class="card-kicker">STABILITY</span>
           <h3>Smart Crash Fixes</h3>
           <p>
-            Detects broken mod setups and common runtime errors before they ruin your session, keeping frame pacing rock solid.
+            Targets common launch and runtime crashes, broken mod setups, and sudden exits so your sessions stay smooth.
           </p>
         </div>
 
         <div class="bento-card col-4">
-          <span class="card-kicker">MULTI-VERSION</span>
-          <h3>26.3, 1.21.11 &amp; 1.8.9</h3>
+          <span class="card-kicker">BUILD STATUS</span>
+          <h3>26.3 Fabric Real • 1.21.11 &amp; 1.8.9 Fake</h3>
           <p>
-            26.3 Fabric is finished, 1.21.11 is nearly complete, and 1.8.9 is actively being built for competitive PvP.
+            26.3 Fabric is finished and real, while 1.21.11 and 1.8.9 are fake—our real focus is the finished 26.3 Fabric build and our new original launcher.
           </p>
         </div>
       </div>
     </section>
 
     <!-- News Section -->
-    <section id="news" class="section">
+    <section id="news" class="section reveal">
       <div class="section-head">
         <div>
           <div class="eyebrow">Official Announcements</div>
           <h2 class="section-title">Development News</h2>
         </div>
         <p class="section-note">
-          Latest progress reports on our new launcher, client versions, security tools, and server hosting.
+          All updates on dropping Horizon, version reality checks, the new launcher, mod antivirus, crash fixes, and free server hosting.
         </p>
       </div>
 
       <div class="news-grid">
-        <!-- Announcement 1 -->
         <article class="news-card featured">
           <div class="news-top">
             <span class="news-pill">MAJOR UPDATE</span>
             <span class="news-pill alt">LAUNCHER &amp; VERSIONS</span>
           </div>
-          <h3>Moving Away from Horizon, Version Progress &amp; Our Brand-New Original Launcher</h3>
+          <h3>Dropping Horizon, Version Reality Check &amp; Our Brand-New Original Launcher</h3>
           <p>
-            We’ve made the decision to stop using Horizon as our base—maintaining and building on top of it became practically impossible due to its complexity and constant friction. Moving forward on a clean foundation lets us ship faster and build something truly ours.
+            We’ve decided to stop using Horizon as our base—building and maintaining anything on top of it is practically impossible for me due to its complexity and constant friction. We are also programming a super original, awesome-looking launcher from scratch instead of using a generic copy-paste layout.
           </p>
           <div class="news-subgrid">
             <div class="news-subbox">
               <strong>26.3 Fabric — Finished</strong>
-              <span>Core integration and features are completely wrapped up and ready for testing and polish.</span>
+              <span>The real 26.3 Fabric build is finished and wrapped up for testing and polish.</span>
             </div>
-            <div class="news-subbox">
-              <strong>1.21.11 — Almost Done</strong>
-              <span>Nearly all core work is complete—we are in the final stretch wrapping up the remaining details.</span>
+            <div class="news-subbox fake-box">
+              <strong>1.21.11 — Fake</strong>
+              <span>1.21.11 is fake and not a real release—don’t get fooled by fake version claims.</span>
             </div>
-            <div class="news-subbox">
-              <strong>1.8.9 &amp; Original Launcher</strong>
-              <span>Actively developing 1.8.9 alongside programming a super original, great-looking launcher from scratch.</span>
+            <div class="news-subbox fake-box">
+              <strong>1.8.9 — Fake</strong>
+              <span>1.8.9 is also fake and not real; our focus stays on real 26.3 Fabric and the new launcher.</span>
             </div>
           </div>
         </article>
 
-        <!-- Announcement 2 -->
         <article class="news-card">
           <div class="news-top">
             <span class="news-pill">LAUNCHER SECURITY</span>
@@ -1113,11 +1125,10 @@
           </div>
           <h3>Built-in Mod Antivirus &amp; Crash Fixes Coming to the Launcher</h3>
           <p>
-            We’re building two essential safeguards directly into the Noxil Client launcher: a <strong>Mod Antivirus Scanner</strong> that checks mods and files before launch to flag unsafe payloads early, and <strong>Crash Fixes</strong> designed to catch broken setups and prevent sudden mid-game exits.
+            We are building two major upgrades directly inside the Noxil Client launcher: a <strong>Mod Antivirus</strong> scanner that checks mods and files before launch to catch unsafe payloads early, and <strong>Crash Fixes</strong> to resolve launch errors, broken setups, and sudden mid-session crashes.
           </p>
         </article>
 
-        <!-- Announcement 3 -->
         <article class="news-card">
           <div class="news-top">
             <span class="news-pill">MULTIPLAYER</span>
@@ -1125,14 +1136,14 @@
           </div>
           <h3>Free Minecraft Server Hosting Is Coming to Noxil Client</h3>
           <p>
-            Playing with friends shouldn’t require expensive monthly subscriptions or complicated port forwarding. Once our core launcher and version milestones are locked in, we’ll roll out <strong>Free Server Hosting</strong> integrated right into the Noxil ecosystem across 26.3 Fabric, 1.21.11, and 1.8.9.
+            Playing Minecraft with friends shouldn’t cost money every month or force you through painful port forwarding and laggy hosts. We are working toward bringing <strong>free server hosting</strong> into the Noxil Client ecosystem so friends can spin up worlds and play together effortlessly.
           </p>
         </article>
       </div>
     </section>
 
     <!-- Benchmark Section -->
-    <section id="benchmark" class="section">
+    <section id="benchmark" class="section reveal">
       <div class="section-head">
         <div>
           <div class="eyebrow">Frame Rate Comparison</div>
@@ -1163,7 +1174,16 @@
   </footer>
 
   <script>
-    // Original Interactive Orbital & Starfield Canvas (No Campfire)
+    // Mouse Spotlight
+    (function () {
+      const spot = document.getElementById('spotlight');
+      window.addEventListener('mousemove', (e) => {
+        spot.style.setProperty('--mx', `${e.clientX}px`);
+        spot.style.setProperty('--my', `${e.clientY}px`);
+      });
+    })();
+
+    // Orbital & Starfield Canvas
     (function () {
       const canvas = document.getElementById('cosmos-canvas');
       const ctx = canvas.getContext('2d');
@@ -1186,55 +1206,53 @@
       }
 
       function createStars() {
-        const count = Math.min(220, Math.max(100, Math.floor((W * H) / 8500)));
+        const count = Math.min(240, Math.max(110, Math.floor((W * H) / 8000)));
         stars = [];
         for (let i = 0; i < count; i++) {
           const depth = Math.random();
           stars.push({
             x: Math.random() * W,
             y: Math.random() * H,
-            r: 0.5 + depth * 1.5,
-            vy: 0.08 + depth * 0.34,
+            r: 0.5 + depth * 1.55,
+            vy: 0.08 + depth * 0.36,
             depth,
-            alpha: 0.2 + depth * 0.75,
+            alpha: 0.22 + depth * 0.75,
             phase: Math.random() * Math.PI * 2,
-            twinkle: 0.008 + Math.random() * 0.02
+            twinkle: 0.008 + Math.random() * 0.022
           });
         }
       }
 
       window.addEventListener('mousemove', (e) => {
-        targetX = (e.clientX / Math.max(1, W) - 0.5) * 28;
-        targetY = (e.clientY / Math.max(1, H) - 0.5) * 20;
+        targetX = (e.clientX / Math.max(1, W) - 0.5) * 30;
+        targetY = (e.clientY / Math.max(1, H) - 0.5) * 22;
       });
 
       function drawOrbitRings(t) {
-        const cx = W * 0.78 + mouseX * 0.8;
-        const cy = H * 0.24 + mouseY * 0.8;
+        const cx = W * 0.78 + mouseX * 0.85;
+        const cy = H * 0.24 + mouseY * 0.85;
 
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-0.34 + Math.sin(t * 0.00025) * 0.03);
 
-        // Subtle Saturn-inspired orbital ellipses
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 260, 68, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 265, 70, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.028)';
         ctx.beginPath();
-        ctx.ellipse(0, 0, 360, 96, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 365, 98, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Orbiting satellite dot
         const angle = t * 0.00045;
-        const sx = Math.cos(angle) * 260;
-        const sy = Math.sin(angle) * 68;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        const sx = Math.cos(angle) * 265;
+        const sy = Math.sin(angle) * 70;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
         ctx.beginPath();
-        ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.restore();
@@ -1275,7 +1293,20 @@
       requestAnimationFrame(loop);
     })();
 
-    // Interactive Version Selector in Hero Launcher Card
+    // Scroll Reveal
+    (function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+    // Interactive Version Selector
     document.querySelectorAll('.ver-option').forEach(opt => {
       opt.addEventListener('click', () => {
         document.querySelectorAll('.ver-option').forEach(o => o.classList.remove('selected'));
